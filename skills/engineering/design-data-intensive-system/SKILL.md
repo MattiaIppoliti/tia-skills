@@ -9,7 +9,7 @@ Turn a workload and its invariants into the smallest architecture that can meet 
 
 ## Before you design
 
-Call the Skill tool with "data-intensive-foundations" before choosing data models, storage, replication, sharding, transactions, or data flows. It routes to the reference that fits the decision.
+Load the "data-intensive-foundations" skill (with the Skill tool where your harness has one, otherwise by reading its `SKILL.md`) before choosing data models, storage, replication, sharding, transactions, or data flows. It routes to the reference that fits the decision.
 
 Read [references/design-template.md](references/design-template.md) when writing the final design or ADR.
 

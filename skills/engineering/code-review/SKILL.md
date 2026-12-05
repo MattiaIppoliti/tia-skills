@@ -71,6 +71,8 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.
 
+If your harness can't spawn sub-agents, run the two reviews yourself, one after the other, each from its own prompt above. Finish and write down the Standards findings before you open the spec, so the two axes stay separate.
+
 ### 5. Aggregate
 
 Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).

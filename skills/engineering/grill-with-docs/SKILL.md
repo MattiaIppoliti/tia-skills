@@ -4,4 +4,4 @@ description: A relentless interview to sharpen a plan or design, which also crea
 disable-model-invocation: true
 ---
 
-Call the Skill tool twice, for "grilling" and "domain-modeling".
+Load two skills, "grilling" and "domain-modeling" (with the Skill tool where your harness has one, otherwise by reading each `SKILL.md`).

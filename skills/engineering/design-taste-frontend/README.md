@@ -59,8 +59,9 @@ over the DevTools protocol with Node's built-in WebSocket; nothing is installed)
 
 ## Install
 
-Copy this folder to your skills directory, for example `~/.claude/skills/design-taste-frontend/`, or keep it in
-a repository under `.claude/skills/`.
+Copy this folder to your skills directory, for example `~/.claude/skills/design-taste-frontend/` for Claude Code or
+`~/.agents/skills/design-taste-frontend/` for Codex and other harnesses, or keep it in a repository under
+`.claude/skills/` or `.agents/skills/`.
 
 ## Notes
 

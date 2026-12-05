@@ -9,7 +9,7 @@ Find the first real limit. Move it without quietly weakening correctness.
 
 ## Baseline
 
-Call the Skill tool with "data-intensive-foundations" before changing storage, replication, sharding, transactions, queues, logs, caches, or derived data.
+Load the "data-intensive-foundations" skill (with the Skill tool where your harness has one, otherwise by reading its `SKILL.md`) before changing storage, replication, sharding, transactions, queues, logs, caches, or derived data.
 
 Read [references/improvement-ladder.md](references/improvement-ladder.md) before choosing the change.
 

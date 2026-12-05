@@ -69,7 +69,7 @@ It does now. For a long time it did not. The inline deep-module notes that used 
 
 **Does the design-it-twice pattern work outside Claude Code?**
 
-Not cleanly. `DESIGN-IT-TWICE.md` says "spawn 3+ sub-agents in parallel using the Agent tool", which is Claude Code's [tool](https://www.aihero.dev/ai-coding-dictionary/tool) by Claude Code's name. The repo ships metadata for other [harnesses](https://www.aihero.dev/ai-coding-dictionary/harness), including Codex, and those may expose nothing under that name, so the parallel-design phase is less portable than the skill's metadata suggests. Tracked in [issue #564](https://github.com/MattiaIppoliti/tia-skills/issues/564), open.
+Yes. `DESIGN-IT-TWICE.md` asks for parallel sub-agents without naming any [harness](https://www.aihero.dev/ai-coding-dictionary/harness)'s [tool](https://www.aihero.dev/ai-coding-dictionary/tool), so Codex and other harnesses that can spawn sub-agents run it as written. Where a harness can't, the agent writes the designs itself, one per constraint, finishing each before starting the next. You lose the parallelism, not the divergence.
 
 **Can I add my own concepts to the glossary, such as connascence, module secrets, [progressive disclosure](https://www.aihero.dev/ai-coding-dictionary/progressive-disclosure)?**
 

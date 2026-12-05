@@ -64,22 +64,20 @@ Offer **multi-context** (a root `CONTEXT-MAP.md` pointing to per-context `CONTEX
 
 Show the user a draft of:
 
-- The `## Agent skills` block to add to whichever of `CLAUDE.md` / `AGENTS.md` is being edited (see step 4 for selection rules)
+- The `## Agent skills` block to add to `AGENTS.md`, plus the `@AGENTS.md` import line when `CLAUDE.md` exists (see step 4)
 - The contents of `docs/agents/issue-tracker.md`, `docs/agents/domain.md`, and `docs/agents/triage-labels.md` (the last only when `triage` is installed)
 
 Let them edit before writing.
 
 ### 4. Write
 
-**Pick the file to edit:**
+**Pick the file to edit:** the block goes in `AGENTS.md`, the one file every harness can read. Codex, Cursor and Gemini CLI read only `AGENTS.md`. Claude Code reads `AGENTS.md` when the repo has no `CLAUDE.md`, and reads only `CLAUDE.md` when it has one, so a block kept in `CLAUDE.md` is invisible to every non-Claude model.
 
-- If `CLAUDE.md` exists, edit it.
-- Else if `AGENTS.md` exists, edit it.
-- If neither exists, ask the user which one to create; don't pick for them.
+- If `AGENTS.md` exists, edit it. Otherwise create it.
+- If `CLAUDE.md` also exists and doesn't already import `AGENTS.md`, add a line containing only `@AGENTS.md` at its top. Claude Code expands the import, so both harnesses see the same block. Skip this when `CLAUDE.md` is a symlink to `AGENTS.md`.
+- If an earlier run left an `## Agent skills` block in `CLAUDE.md`, move it into `AGENTS.md` instead of keeping two copies.
 
-Never create `AGENTS.md` when `CLAUDE.md` already exists (or vice versa); always edit the one that's already there.
-
-If an `## Agent skills` block already exists in the chosen file, update its contents in-place rather than appending a duplicate. Don't overwrite user edits to the surrounding sections.
+Never create a `CLAUDE.md` that wasn't there. If an `## Agent skills` block already exists in `AGENTS.md`, update its contents in-place rather than appending a duplicate. Don't overwrite user edits to the surrounding sections.
 
 The block:
 

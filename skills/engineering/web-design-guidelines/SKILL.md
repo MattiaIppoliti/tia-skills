@@ -23,7 +23,7 @@ Fetch fresh guidelines before each review:
 https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md
 ```
 
-Use WebFetch to retrieve the latest rules. The fetched content contains all the rules and output format instructions.
+Retrieve the latest rules with your harness's web fetch tool, or `curl` if it has none. The fetched content contains all the rules and output format instructions.
 
 ## Usage
 

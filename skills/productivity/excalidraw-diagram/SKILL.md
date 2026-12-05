@@ -9,7 +9,7 @@ Make the relationship visible, and keep the result editable. Deliver a native `.
 
 ## Write plainly
 
-Use `unslop` for diagram labels, captions, document prose, and changes to this skill. Call the Skill tool with `unslop` when available; otherwise read the installed `unslop/SKILL.md` and apply it. Keep technical names that identify real components. Explain unfamiliar terms in the surrounding prose.
+Use `unslop` for diagram labels, captions, document prose, and changes to this skill. Load the `unslop` skill (with the Skill tool where your harness has one, otherwise by reading its `SKILL.md`) and apply it. Keep technical names that identify real components. Explain unfamiliar terms in the surrounding prose.
 
 ## Choose the visual argument
 

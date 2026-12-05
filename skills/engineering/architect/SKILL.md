@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Design before implementing. Produce a small, testable sketch of the interface and ownership model, then implement against it. If evidence disproves the sketch, discard it rather than patching around it.
 
-1. Ground the change in the affected code, callers, tests, and constraints. Call the Skill tool with `why` when the existing rationale is a constraint. Call the Skill tool with `codebase-design` for a deep-module and boundary review.
+1. Ground the change in the affected code, callers, tests, and constraints. Load the `why` skill (with the Skill tool where your harness has one, otherwise by reading its `SKILL.md`) when the existing rationale is a constraint. Load the `codebase-design` skill for a deep-module and boundary review.
 2. State the outcome, invariants, ownership of state, and failure behavior.
 3. Write the caller's intended usage first. Derive types, signatures, and a module map from that usage. Leave bodies as pseudocode or `not implemented` where this makes the contract clearer.
 4. Consider at least two materially different shapes for a non-trivial design. Compare them by public surface, hidden complexity, invalid states, migration cost, and testability. Do not average incompatible designs.
