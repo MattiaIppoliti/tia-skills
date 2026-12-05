@@ -18,7 +18,7 @@ Read the repository as a data system. Rank risks by the failure they can cause, 
 
 ## Hunt
 
-Call the Skill tool with "data-intensive-foundations" before judging data models, transactions, replication, sharding, queues, streams, or derived data.
+Load the "data-intensive-foundations" skill (with the Skill tool where your harness has one, otherwise by reading its `SKILL.md`) before judging data models, transactions, replication, sharding, queues, streams, or derived data.
 
 Read [references/audit-catalog.md](references/audit-catalog.md) before the audit.
 

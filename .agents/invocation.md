@@ -13,13 +13,21 @@ Bucket `README.md`s and the top-level `README.md` group entries into **User-invo
 
 ## Dependencies between them
 
-Dependencies are expressed as an explicit instruction to **call the Skill tool** with the named skill (`Call the Skill tool with "grilling"`), not deep `../other-skill/FILE.md` cross-references, and not a bare `/skill`-style mention left for the model to interpret. Naming the tool is what gets it fired: most harnesses expose skill invocation as a tool the model calls, and spelling that out gets a higher hit rate than dropping a `/name` into prose and hoping it's read as a command. Dropping the leading `/` also keeps this harness-neutral rather than less: a skill name on its own carries no assumption about which harness's trigger syntax it belongs to. Shared reference docs live inside the skill that owns them; other skills reach that material by calling the Skill tool with it, not by linking across folders.
+Dependencies are expressed as an explicit instruction to **load** the named skill (`Load the "grilling" skill`), not deep `../other-skill/FILE.md` cross-references, and not a bare `/skill`-style mention left for the model to interpret. Shared reference docs live inside the skill that owns them; other skills reach that material by loading it, not by linking across folders.
+
+The wording has to work on every model and harness, not only Claude Code. Claude Code exposes skills through a Skill tool; Codex has no such tool and instead lists each skill with the path to its `SKILL.md`, which the model opens itself. An instruction that only says "call the Skill tool" leaves a GPT model in Codex with nothing to call. So the first dependency in each `SKILL.md` carries the fallback once, in this exact form:
+
+> Load the "grilling" skill (with the Skill tool where your harness has one, otherwise by reading its `SKILL.md`)
+
+Later dependencies in the same file say only `load the "<name>" skill`. Repeating the fallback on every mention would spend context for nothing, since the model has already seen it. Dropping the leading `/` keeps the name harness-neutral too: a skill name on its own carries no assumption about which harness's trigger syntax it belongs to.
 
 This is about **operative** instructions: a skill's own steps telling the agent to go run another skill right now. Router prose that just names skills for a human to pick from (`ask-mattia`, bucket `README.md`s) isn't invoking anything, so it keeps `/skill`-style names as plain labels.
 
-The Skill tool takes one skill per call. A step that needs two skills is two calls, not one call with two names: say so (`Call the Skill tool twice, for "grilling" and "domain-modeling"`), not "call it with X and Y," which reads as a single call taking both.
+A step that needs two skills names both and says there are two (`Load two skills, "grilling" and "domain-modeling"`). In Claude Code that is two Skill tool calls, since the tool takes one skill per call; "load X and Y" without the count reads as a single call taking both.
 
-This whole convention only holds when the named skill is **model-invoked**. A user-invoked skill can never be reached this way, full stop: per the invariant above, no other skill can call it, including by naming it to the Skill tool. When a step's precondition is a user-invoked skill (e.g. `setup-tia-skills`), phrase it as an instruction for the human to act on: "tell the user to run `/setup-tia-skills`", never as a Skill tool call.
+The same rule applies to any other harness-specific tool. Name the capability, not one harness's tool: "fetch the URL", not "use WebFetch"; "spawn a sub-agent", not "use the Agent tool". Where a step depends on a capability some harnesses lack (sub-agents, background agents), say in one clause what to do without it.
+
+This whole convention only holds when the named skill is **model-invoked**. A user-invoked skill can never be reached this way, full stop: per the invariant above, no other skill can load it, including by naming it to the Skill tool. When a step's precondition is a user-invoked skill (e.g. `setup-tia-skills`), phrase it as an instruction for the human to act on: "tell the user to run `/setup-tia-skills`", never as a load.
 
 ## Passive vs active domain work
 

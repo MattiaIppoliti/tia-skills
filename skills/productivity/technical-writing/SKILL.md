@@ -31,4 +31,4 @@ Choose one mode per document. Split and link when material belongs to another mo
 
 ## Review
 
-Call the Skill tool with `unslop` before shipping prose. Then check that every symbol, path, command, count, and example matches the commit. A readable document that gives a wrong command is still a failed document.
+Load the `unslop` skill (with the Skill tool where your harness has one, otherwise by reading its `SKILL.md`) before shipping prose. Then check that every symbol, path, command, count, and example matches the commit. A readable document that gives a wrong command is still a failed document.
