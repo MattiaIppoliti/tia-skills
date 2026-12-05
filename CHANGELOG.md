@@ -1,5 +1,15 @@
 # tia-skills
 
+## 1.4.0
+
+### Minor Changes
+
+- [`e100377`](https://github.com/MattiaIppoliti/tia-skills/commit/e1003770db9602b7af6b16ffdbdbb1bb95625ecb) Thanks [@MattiaIppoliti](https://github.com/MattiaIppoliti)! - Add seven EGM design workflow skills with shared reviewer personas, standards, documentation, and local installation links. Retain Apache-2.0 licensing and pinned upstream provenance.
+
+- [#1](https://github.com/MattiaIppoliti/tia-skills/pull/1) [`657cb03`](https://github.com/MattiaIppoliti/tia-skills/commit/657cb039d3f6669156a7422b9b0221c59bb14ad3) Thanks [@MattiaIppoliti](https://github.com/MattiaIppoliti)! - Make every skill work on any model and harness, not only Claude Code. Skill-to-skill dependencies now say "load the skill" and fall back to reading its `SKILL.md` where there is no Skill tool, which is how GPT models in Codex reach skills. Steps that spawn sub-agents or background agents say what to do in a harness without them, and `web-design-guidelines` no longer names Claude Code's WebFetch. `setup-tia-skills` now writes its `## Agent skills` block to `AGENTS.md` and imports it from an existing `CLAUDE.md`, so Codex sees the configuration too.
+
+- [`a6eed4f`](https://github.com/MattiaIppoliti/tia-skills/commit/a6eed4f2fca452bb6a562a6cfa15dc8fcc37821e) Thanks [@MattiaIppoliti](https://github.com/MattiaIppoliti)! - Add `full-send`, `full-stop` and `council` from t3dotgg/tstack, with the whole upstream bundle vendored under `vendor/tstack` so `full-send` can reach the helper skills it calls.
+
 ## 1.3.0
 
 ### Minor Changes
